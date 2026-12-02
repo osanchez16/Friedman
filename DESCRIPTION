@@ -1,13 +1,21 @@
 Package: Friedman
 Title: Simple Tools for Checking and Cleaning Data
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: person("Omar", "Sanchez",
     email = "osanchez16@usf.edu",
     role = c("aut", "cre"))
-Description: Provides a summary of missing values in a data frame.
-    Reports the number and percentage of missing values in each
-    column to help students review small datasets before analysis.
+Description: Helps students review small data frames before analysis.
+    Summarizes missing values, finds duplicate rows, and standardizes
+    column names using base R. Combines these checks in an S3 report
+    with a print method while leaving the original data unchanged.
 Depends: R (>= 3.1.2)
 License: CC0
 Encoding: UTF-8
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+URL: https://github.com/osanchez16/Friedman
+BugReports: https://github.com/osanchez16/Friedman/issues
+Config/roxygen2/version: 8.1.2
 RoxygenNote: 7.3.3

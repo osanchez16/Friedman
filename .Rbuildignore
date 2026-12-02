@@ -1,2 +1,9 @@
-^Friedman\.Rproj$
+^Friedman[.]Rproj$
+^[.]Rproj[.]user$
+^[.]git$
+^[.]gitignore$
+^[.]github$
+^README[.]Rmd$
+^LICENSE$
+^.*\.Rproj$
 ^\.Rproj\.user$
