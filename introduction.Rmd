@@ -1,0 +1,119 @@
+---
+title: "Reviewing a Small Student Dataset with Friedman"
+author: "Omar Sanchez"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Reviewing a Small Student Dataset with Friedman}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(Friedman)
+```
+
+Friedman helps review missing values, repeated rows, and column names before
+analysis. This tutorial uses a small dataset created below so that the
+expected results are easy to check. No separate data file is needed.
+
+## Create the example
+
+```{r example-data}
+scores <- data.frame(
+  "Student Name" = c("Ana", "Luis", "Maria", "Ana", "Jose"),
+  "Final Score" = c(90, NA, 85, 90, NA),
+  "Attendance" = c(10, 9, NA, 10, 8),
+  check.names = FALSE
+)
+scores
+```
+
+`check.names = FALSE` preserves the spaces in the original column names.
+There are five records, including a repeated record for Ana.
+
+## Check missing values
+
+```{r missing}
+missing_summary(scores)
+```
+
+Two of the five scores are missing, so that column has 40% missing values.
+Attendance has one missing value, or 20%. The student-name column has none.
+The function uses `is.na()` and does not change the input. Blank strings
+and special codes such as `-999` would need separate checks.
+
+## Review repeated rows
+
+```{r duplicates}
+find_duplicates(scores)
+find_duplicates(scores, include_first = TRUE)
+```
+
+The default returns row 4 because it repeats row 1. Setting `include_first`
+to `TRUE` returns both members of that group. Records are compared across
+all columns. The function leaves the original rows in place, since repeated
+records may be valid in some datasets.
+
+## Standardize names
+
+```{r names}
+cleaned_scores <- clean_names(scores)
+names(cleaned_scores)
+names(scores)
+```
+
+The returned copy has lowercase names with underscores. The original object
+still has its original names. Name cleaning also keeps names unique, replaces
+blank names, prefixes leading digits, and handles reserved R words. It uses
+ASCII characters and does not split camelCase or transliterate accents.
+
+## Combine the checks with an S3 report
+
+```{r report}
+report <- data_check(scores)
+report
+class(report)
+```
+
+There are 15 cells and 3 missing entries, giving 20% missing overall. The
+report counts one duplicate occurrence after the first and three names that
+would change. It is a list with the S3 class `friedman_check`. Displaying it
+calls the registered `print.friedman_check()` method through the base `print()`
+generic. This is a simple way to give a list a readable display while keeping
+the underlying results available.
+
+```{r components}
+names(report)
+report$missing
+report$duplicate_rows
+report$name_changes
+```
+
+## Empty data and invalid inputs
+
+```{r empty}
+empty <- scores[FALSE, , drop = FALSE]
+missing_summary(empty)
+```
+
+The counts are zero and the percentages are `NA` because there are no rows.
+All four functions require a data frame with ordinary one-dimensional atomic
+columns; list and matrix columns are not supported.
+
+```{r invalid, error=TRUE}
+missing_summary(c(90, NA, 85))
+```
+
+## Scope and further help
+
+Friedman provides four small public functions with no runtime imports.
+Base R already provides the underlying operations, and packages such as
+[janitor](https://cran.r-project.org/package=janitor) provide more extensive
+cleaning and tabulation features. Friedman combines a few checks in a form
+that students can read, run, and explain. It does not fill missing values,
+remove duplicates, or evaluate whether a dataset is otherwise valid.
+
+Read `?missing_summary`, `?find_duplicates`, `?clean_names`, `?data_check`,
+and `?print.friedman_check` for the full function documentation. See the
+README's AI use statement for how this version was prepared.
