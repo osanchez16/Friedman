@@ -193,5 +193,5 @@ must be built on the appropriate platform. This repository provides source,
 which can be installed on either platform without compiling package code.
 
 ## AI use statement
-
+ChatGPT helped with code revision,qc and documentation. I generated the help files, tested the package in RStudio, and organized the repository.
 
