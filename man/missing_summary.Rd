@@ -7,7 +7,9 @@
 missing_summary(data)
 }
 \arguments{
-\item{data}{A data frame.}
+\item{data}{A data frame with one-dimensional atomic columns, such as
+numeric, character, logical, factor, or Date columns. List and matrix
+columns are not supported.}
 }
 \value{
 A data frame containing column names, missing counts,
@@ -16,10 +18,18 @@ A data frame containing column names, missing counts,
 \description{
 Count missing values and calculate their percentage in each column.
 }
+\details{
+Missing values are identified with \code{is.na()}, so numeric
+  \code{NaN} values are counted too. Blank strings and values such as
+  \code{-999} are not treated as missing. The input is not changed.
+}
 \examples{
 scores <- data.frame(
   student = c('Ana', 'Luis', 'Maria'),
   grade = c(90, NA, 85)
 )
 missing_summary(scores)
+}
+\seealso{
+\code{\link{data_check}}
 }

@@ -3,9 +3,15 @@
 #'
 #' Count missing values and calculate their percentage in each column.
 #'
-#' @param data A data frame.
+#' @param data A data frame with one-dimensional atomic columns, such as
+#'   numeric, character, logical, factor, or Date columns. List and matrix
+#'   columns are not supported.
 #' @return A data frame containing column names, missing counts,
 #'   and missing percentages. Percentages are NA when there are no rows.
+#' @details Missing values are identified with \code{is.na()}, so numeric
+#'   \code{NaN} values are counted too. Blank strings and values such as
+#'   \code{-999} are not treated as missing. The input is not changed.
+#' @seealso \code{\link{data_check}}
 #' @export
 #' @examples
 #' scores <- data.frame(
@@ -15,11 +21,9 @@
 #' missing_summary(scores)
 missing_summary <- function(data) {
 
-  if (!is.data.frame(data)) {
-    stop('Please provide a data frame.')
-  }
+  validate_data(data)
 
-  missing_count <- colSums(is.na(data))
+  missing_count <- vapply(data, function(column) sum(is.na(column)), numeric(1))
 
   if (nrow(data) == 0) {
     missing_percent <- rep(NA_real_, ncol(data))
@@ -30,7 +34,7 @@ missing_summary <- function(data) {
   }
 
   results <- data.frame(
-    column = names(data),
+    column = as.character(names(data)),
     missing_count = as.integer(missing_count),
     missing_percent = as.numeric(missing_percent),
     row.names = NULL
