@@ -194,9 +194,4 @@ which can be installed on either platform without compiling package code.
 
 ## AI use statement
 
-OpenAI ChatGPT (Codex) assisted with implementing the new functions and S3
-method, revising the documentation, drafting the tutorial and example, and
-writing and running checks. The starting point was the Assignment 10 Friedman
-package supplied by Omar Sanchez, including its original `missing_summary()`
-function. The new code and documentation in this update were prepared with
-AI assistance; no independent author revisions to this draft are recorded.
+
